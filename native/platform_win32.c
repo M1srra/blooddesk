@@ -199,6 +199,7 @@ static void dxgi_shutdown(void) {
 }
 
 static int dxgi_try_init(void) {
+    return 0; /* PATCH: force GDI capture - DXGI duplication returns black frames on this tablet (AMD/Win11 26300) */
     if (g_dxgi_active) return 1;
     if (g_dxgi_tried) return 0;
     g_dxgi_tried = 1;
