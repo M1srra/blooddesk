@@ -73,6 +73,14 @@ jobs:
           ./blooddesk.exe info
           ./blooddesk.exe bench
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blooddesk-windows-patched
+          path: |
+            blooddesk.exe
+            blooddesk-cli.exe
+          if-no-files-found: error
+
   emit-macos-ir:
     name: Emit macOS Universal LLVM IR (arm64 + x86_64)
     runs-on: ubuntu-latest
